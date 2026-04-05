@@ -1,0 +1,122 @@
+<!--pages/profile/settings/settings.wxml-->
+<view class="container">
+  <!-- 设置标题 -->
+  <view class="section-header">
+    <text class="section-title">账户设置</text>
+  </view>
+
+  <!-- 密码重置 -->
+  <view class="card setting-card">
+    <view class="setting-header">
+      <text class="setting-title">密码重置</text>
+      <text class="setting-desc">修改您的登录密码</text>
+    </view>
+    
+    <!-- 当前密码 -->
+    <view class="form-group">
+      <text class="form-label">当前密码</text>
+      <input 
+        class="form-input" 
+        type="password" 
+        placeholder="请输入当前密码" 
+        value="{{currentPassword}}" 
+        bindinput="onCurrentPasswordInput"
+        password
+      />
+    </view>
+    
+    <!-- 新密码 -->
+    <view class="form-group">
+      <text class="form-label">新密码</text>
+      <input 
+        class="form-input" 
+        type="password" 
+        placeholder="请输入新密码（6-20位字符）" 
+        value="{{newPassword}}" 
+        bindinput="onNewPasswordInput"
+        password
+      />
+    </view>
+    
+    <!-- 确认新密码 -->
+    <view class="form-group">
+      <text class="form-label">确认新密码</text>
+      <input 
+        class="form-input" 
+        type="password" 
+        placeholder="请再次输入新密码" 
+        value="{{confirmPassword}}" 
+        bindinput="onConfirmPasswordInput"
+        password
+      />
+    </view>
+    
+    <!-- 密码强度提示 -->
+    <view class="password-strength" wx:if="{{newPassword}}">
+      <text class="strength-label">密码强度：</text>
+      <view class="strength-bar">
+        <view class="strength-segment {{getPasswordStrengthClass(1)}}"></view>
+        <view class="strength-segment {{getPasswordStrengthClass(2)}}"></view>
+        <view class="strength-segment {{getPasswordStrengthClass(3)}}"></view>
+        <view class="strength-segment {{getPasswordStrengthClass(4)}}"></view>
+      </view>
+      <text class="strength-text">{{passwordStrengthText}}</text>
+    </view>
+    
+    <!-- 密码匹配提示 -->
+    <view class="password-match" wx:if="{{newPassword && confirmPassword}}">
+      <text class="match-icon {{newPassword === confirmPassword ? 'match-success' : 'match-error'}}">
+        {{newPassword === confirmPassword ? '✓' : '✗'}}
+      </text>
+      <text class="match-text {{newPassword === confirmPassword ? 'match-success' : 'match-error'}}">
+        {{newPassword === confirmPassword ? '密码匹配' : '密码不匹配'}}
+      </text>
+    </view>
+    
+    <!-- 重置按钮 -->
+    <button 
+      class="btn btn-primary reset-btn" 
+      bindtap="resetPassword"
+      disabled="{{!canResetPassword}}"
+    >
+      {{resetting ? '重置中...' : '重置密码'}}
+    </button>
+  </view>
+
+  <!-- 其他设置 -->
+  <view class="card setting-card">
+    <view class="setting-header">
+      <text class="setting-title">其他设置</text>
+    </view>
+    
+    <!-- 通知设置 -->
+    <view class="setting-item">
+      <text class="setting-item-text">消息通知</text>
+      <switch checked="{{notificationEnabled}}" bindchange="onNotificationChange" />
+    </view>
+    
+    <!-- 隐私设置 -->
+    <view class="setting-item">
+      <text class="setting-item-text">隐私保护</text>
+      <switch checked="{{privacyEnabled}}" bindchange="onPrivacyChange" />
+    </view>
+  </view>
+
+  <!-- 操作说明 -->
+  <view class="card info-card">
+    <text class="info-title">操作说明</text>
+    <view class="info-content">
+      <text class="info-text">1. 密码重置需要验证当前密码</text>
+      <text class="info-text">2. 新密码长度应为6-20位字符</text>
+      <text class="info-text">3. 建议使用字母、数字和符号的组合</text>
+      <text class="info-text">4. 修改密码后需要重新登录</text>
+    </view>
+  </view>
+
+  <!-- 重置状态提示 -->
+  <view class="status-message" wx:if="{{resetMessage}}">
+    <text class="status-text {{resetSuccess ? 'success' : 'error'}}">
+      {{resetMessage}}
+    </text>
+  </view>
+</view>

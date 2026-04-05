@@ -1,0 +1,282 @@
+<!--pages/publish/publish.wxml-->
+<view class="container">
+  <!-- 发布类型选择 -->
+  <view class="card type-selector">
+    <text class="title">发布类型</text>
+    <view class="type-options">
+      <!-- 普通用户发布类型 -->
+      <view 
+        class="type-option {{publishType === 'found' ? 'active' : ''}}" 
+        data-type="found" 
+        bindtap="switchType"
+      >
+        <text class="type-icon">📦</text>
+        <text class="type-text">失物招领</text>
+        <text class="type-desc">捡到物品，寻找失主</text>
+      </view>
+      <view 
+        class="type-option {{publishType === 'lost' ? 'active' : ''}}" 
+        data-type="lost" 
+        bindtap="switchType"
+      >
+        <text class="type-icon">🔍</text>
+        <text class="type-text">寻物启事</text>
+        <text class="type-desc">丢失物品，寻求帮助</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 发布表单 -->
+  <view class="card publish-form">
+    <!-- 表单标题 -->
+    <text class="title">{{publishType === 'found' ? '失物招领' : '寻物启事'}}信息</text>
+    
+    <!-- 普通用户表单 -->
+    <view>
+      <!-- 物品名称 -->
+      <view class="input-group">
+        <text class="input-label">物品名称 *</text>
+        <input 
+          class="input" 
+          placeholder="请输入物品名称" 
+          value="{{formData.title}}" 
+          data-field="title" 
+          bindinput="onInputChange"
+        />
+      </view>
+
+      <!-- 物品分类 -->
+      <view class="input-group">
+        <text class="input-label">物品分类 *</text>
+        <picker 
+          class="picker" 
+          range="{{categories}}" 
+          range-key="name" 
+          value="{{selectedCategoryIndex}}" 
+          bindchange="onCategoryChange"
+        >
+          <view class="picker-view {{selectedCategoryIndex >= 0 ? 'selected' : ''}}">
+            {{selectedCategoryIndex >= 0 ? categories[selectedCategoryIndex].name : '请选择物品分类'}}
+          </view>
+        </picker>
+      </view>
+
+      <!-- 手动填写地址 -->
+      <view class="input-group">
+        <text class="input-label">{{publishType === 'found' ? '拾取' : '丢失'}}地点 *</text>
+        <input 
+          class="input" 
+          placeholder="请输入具体地点，如：北京市海淀区中关村大街" 
+          value="{{formData.location}}" 
+          data-field="location" 
+          bindinput="onInputChange"
+        />
+      </view>
+
+      <!-- 位置选择（可选） -->
+      <view class="input-group">
+        <text class="input-label">位置坐标（可选）</text>
+        <view class="location-options">
+          <view class="location-option-group">
+            <text class="location-option-label">选择定位方式：</text>
+            <view class="location-option-buttons">
+              <button 
+                class="location-option-btn {{locationMethod === 'map' ? 'active' : ''}}" 
+                bindtap="selectLocationMethod" 
+                data-method="map"
+              >
+                <text class="location-option-icon">🗺️</text>
+                <text class="location-option-text">地图选择</text>
+              </button>
+              <button 
+                class="location-option-btn {{locationMethod === 'current' ? 'active' : ''}}" 
+                bindtap="selectLocationMethod" 
+                data-method="current"
+              >
+                <text class="location-option-icon">📍</text>
+                <text class="location-option-text">当前位置</text>
+              </button>
+              <button 
+                class="location-option-btn" 
+                bindtap="clearLocation"
+                wx:if="{{hasLocation}}"
+              >
+                <text class="location-option-icon">×</text>
+                <text class="location-option-text">清除</text>
+              </button>
+            </view>
+          </view>
+          
+          <!-- 当前位置加载状态 -->
+          <view class="current-location-hint" wx:if="{{locationMethod === 'current' && isGettingLocation}}">
+            ⏳ 正在获取位置...
+          </view>
+        </view>
+        
+        <!-- 位置信息显示 -->
+        <view class="location-info-display" wx:if="{{hasLocation}}">
+          <view class="coord-single-display">
+            <text class="coord-label">坐标：</text>
+            <text class="coord-single-value">
+              {{locationDisplay}}
+            </text>
+          </view>
+          <text class="location-info-method" wx:if="{{locationMethod}}">
+            （通过{{locationMethod === 'map' ? '地图选择' : '当前位置'}}方式获取）
+          </text>
+        </view>
+      </view>
+
+      <!-- 内嵌地图窗口 -->
+      <view class="map-container" wx:if="{{showMap}}">
+        <view class="map-header">
+          <text class="map-title">选择位置</text>
+          <button class="map-close-btn" bindtap="closeMap">×</button>
+        </view>
+        <view class="map-wrapper">
+          <!-- 地图容器 -->
+          <map 
+            id="locationMap"
+            longitude="{{mapCenter.longitude}}"
+            latitude="{{mapCenter.latitude}}"
+            scale="16"
+            markers="{{markers}}"
+            bindmarkertap="onMarkerTap"
+            bindregionchange="onRegionChange"
+            bindtap="onMapTap"
+            show-location
+            style="width: 100%; height: 300px;"
+          ></map>
+        </view>
+        <view class="map-controls">
+          <button class="map-btn map-btn-secondary" bindtap="useCurrentLocation">
+            <text class="map-btn-icon">📍</text>
+            <text class="map-btn-text">使用当前位置</text>
+          </button>
+          <button class="map-btn map-btn-primary" bindtap="confirmMapLocation" wx:if="{{selectedMapLocation}}">
+            <text class="map-btn-icon">✓</text>
+            <text class="map-btn-text">确认选择</text>
+          </button>
+          <button class="map-btn map-btn-secondary" bindtap="clearMapLocation" wx:if="{{selectedMapLocation}}">
+            <text class="map-btn-icon">×</text>
+            <text class="map-btn-text">清除选择</text>
+          </button>
+        </view>
+        <view class="map-info" wx:if="{{selectedMapLocation}}">
+          <text class="map-info-text">已选择位置：</text>
+          <text class="map-info-coord">经度 {{selectedMapLocation.longitude.toFixed(6)}}, 纬度 {{selectedMapLocation.latitude.toFixed(6)}}</text>
+        </view>
+      </view>
+
+      <!-- 时间 -->
+      <view class="input-group">
+        <text class="input-label">{{publishType === 'found' ? '拾取' : '丢失'}}时间</text>
+        <view class="time-picker-group">
+          <picker 
+            mode="date" 
+            value="{{selectedDate}}" 
+            bindchange="onDateChange"
+          >
+            <view class="time-picker" data-placeholder="选择日期">
+              {{selectedDate || ''}}
+            </view>
+          </picker>
+          <picker 
+            mode="time" 
+            value="{{selectedTime}}" 
+            bindchange="onTimeChange"
+          >
+            <view class="time-picker" data-placeholder="选择时间">
+              {{selectedTime || ''}}
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <!-- 联系电话 -->
+      <view class="input-group">
+        <text class="input-label">联系电话 *</text>
+        <input 
+          class="input" 
+          type="number" 
+          placeholder="请输入手机号码" 
+          value="{{formData.phone}}" 
+          data-field="phone" 
+          bindinput="onInputChange"
+        />
+      </view>
+
+      <!-- 物品描述 -->
+      <view class="input-group">
+        <text class="input-label">物品描述</text>
+        <textarea 
+          class="textarea" 
+          placeholder="请详细描述物品特征、颜色、品牌等信息" 
+          value="{{formData.description}}" 
+          data-field="description" 
+          bindinput="onInputChange"
+          maxlength="500"
+        />
+        <text class="textarea-counter">{{formData.description.length}}/500</text>
+      </view>
+
+      <!-- 图片上传 -->
+      <view class="input-group">
+        <text class="input-label">上传图片（最多3张）</text>
+        <view class="image-uploader">
+          <!-- 已上传的图片 -->
+          <view class="image-list">
+            <view 
+              class="image-item" 
+              wx:for="{{formData.images}}" 
+              wx:key="index"
+            >
+              <image 
+                src="{{item}}" 
+                class="uploaded-image" 
+                mode="aspectFill" 
+                data-index="{{index}}" 
+                bindtap="previewImage"
+              />
+              <view 
+                class="delete-btn" 
+                data-index="{{index}}" 
+                bindtap="deleteImage"
+              >
+                ×
+              </view>
+            </view>
+          </view>
+          
+          <!-- 上传按钮 -->
+          <view 
+            class="upload-btn" 
+            bindtap="chooseImage" 
+            wx:if="{{formData.images.length < 3}}"
+          >
+            <text class="upload-icon">+</text>
+            <text class="upload-text">添加图片</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="form-actions">
+      <button 
+        class="btn btn-secondary" 
+        bindtap="onCancel" 
+        disabled="{{isSubmitting}}"
+      >
+        取消
+      </button>
+      <button 
+        class="btn btn-primary" 
+        bindtap="onSubmit" 
+        disabled="{{isSubmitting}}"
+      >
+        {{isSubmitting ? '发布中...' : '立即发布'}}
+      </button>
+    </view>
+  </view>
+</view>

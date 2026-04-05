@@ -1,0 +1,136 @@
+<!--pages/message/message.wxml-->
+<view class="container">
+  <!-- 消息类型切换 -->
+  <view class="message-type-selector">
+    <view 
+      class="type-tab {{messageType === 'received' ? 'active' : ''}}" 
+      data-type="received" 
+      bindtap="switchMessageType"
+    >
+      <text class="type-text">收到的消息</text>
+      <text class="type-badge" wx:if="{{unreadCount > 0}}">
+        {{unreadCount}}
+      </text>
+    </view>
+    <view 
+      class="type-tab {{messageType === 'sent' ? 'active' : ''}}" 
+      data-type="sent" 
+      bindtap="switchMessageType"
+    >
+      <text class="type-text">发送的消息</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 错误状态 -->
+  <view wx:if="{{loadError && !loading}}" class="error-container">
+    <text class="error-text">加载失败</text>
+    <button class="btn-retry" bindtap="retryLoad">重试</button>
+  </view>
+
+  <!-- 消息列表 -->
+  <view wx:if="{{!loading && !loadError}}" class="message-list">
+    <view wx:if="{{messages.length > 0}}">
+      <view 
+        class="card message-item {{messageType === 'received' && !item.is_read ? 'unread' : ''}}" 
+        wx:for="{{messages}}" 
+        wx:key="id" 
+        data-id="{{item.id}}" 
+        bindtap="selectMessage"
+      >
+        <view class="message-header">
+          <image src="{{messageType === 'received' ? item.sender_avatar : item.receiver_avatar}}" class="avatar"></image>
+          <view class="sender-info">
+            <text class="sender-name">
+              {{messageType === 'received' ? item.sender_name : '发给：' + item.receiver_name}}
+            </text>
+            <text class="message-time">{{item.create_time}}</text>
+          </view>
+          <view class="message-status">
+            <text class="tag {{item.status === 'pending' ? 'tag-warning' : 'tag-success'}}">
+              {{item.status === 'pending' ? '待处理' : item.status === 'processing' ? '处理中' : '已完成'}}
+            </text>
+            <text wx:if="{{messageType === 'received' && !item.is_read}}" class="unread-badge">未读</text>
+          </view>
+        </view>
+        <view class="message-content">
+          <text class="item-reference" wx:if="{{item.item_title && item.item_title !== '无关联物品'}}">
+            关于：{{item.item_title}}
+          </text>
+          <text class="message-text">{{item.content}}</text>
+        </view>
+        <view class="message-actions">
+          <button wx:if="{{messageType === 'received'}}" class="btn-reply" data-id="{{item.id}}" bindtap="selectMessage">回复</button>
+          <button class="btn-delete" data-id="{{item.id}}" bindtap="deleteMessage">删除</button>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty-state">
+      <text class="empty-icon">{{messageType === 'received' ? '💬' : '📤'}}</text>
+      <text class="empty-text">
+        {{messageType === 'received' ? '暂无收到的消息' : '暂无发送的消息'}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 消息详情和回复区域 -->
+  <view class="message-detail" wx:if="{{selectedMessage}}">
+    <view class="card">
+      <view class="detail-header">
+        <text class="detail-title">消息详情</text>
+        <text class="close-btn" bindtap="selectMessage" data-id="">×</text>
+      </view>
+      
+      <view class="detail-content">
+        <view class="detail-item">
+          <text class="detail-label">{{messageType === 'received' ? '发送者：' : '接收者：'}}</text>
+          <text class="detail-value">
+            {{messageType === 'received' ? selectedMessage.sender_name : selectedMessage.receiver_name}}
+          </text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">时间：</text>
+          <text class="detail-value">{{selectedMessage.create_time}}</text>
+        </view>
+        <view class="detail-item" wx:if="{{selectedMessage.item_title && selectedMessage.item_title !== '无关联物品'}}">
+          <text class="detail-label">物品：</text>
+          <text class="detail-value">{{selectedMessage.item_title}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">状态：</text>
+          <text class="detail-value">
+            {{selectedMessage.status === 'pending' ? '待处理' : selectedMessage.status === 'processing' ? '处理中' : '已完成'}}
+          </text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">已读状态：</text>
+          <text class="detail-value">{{selectedMessage.is_read ? '已读' : '未读'}}</text>
+        </view>
+        <view class="detail-message">
+          <text class="detail-label">消息内容：</text>
+          <text class="detail-text">{{selectedMessage.content}}</text>
+        </view>
+      </view>
+
+      <!-- 回复区域 -->
+      <view class="reply-section" wx:if="{{messageType === 'received'}}">
+        <text class="reply-title">回复消息</text>
+        <textarea 
+          class="reply-input" 
+          placeholder="请输入回复内容..." 
+          value="{{replyContent}}" 
+          bindinput="onReplyInput"
+          maxlength="500"
+        />
+        <text class="reply-counter">{{replyContent.length}}/500</text>
+        <button class="btn btn-primary" bindtap="sendReply" disabled="{{replyContent.length === 0}}">
+          发送回复
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

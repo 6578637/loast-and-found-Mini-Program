@@ -1,0 +1,892 @@
+/* pages/publish/publish.wxss */
+
+/* 发布类型选择器 */
+.type-selector {
+  margin-bottom: 30rpx;
+}
+
+.type-options {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 20rpx;
+}
+
+.type-option {
+  flex: 1;
+  border: 2rpx solid #ddd;
+  border-radius: 12rpx;
+  padding: 30rpx 20rpx;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.type-option.active {
+  border-color: #4a90e2;
+  background-color: rgba(74, 144, 226, 0.1);
+}
+
+.type-icon {
+  font-size: 50rpx;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.type-text {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 5rpx;
+}
+
+.type-desc {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+}
+
+/* 发布表单 */
+.publish-form {
+  margin-bottom: 50rpx;
+}
+
+/* 选择器样式 */
+.picker {
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: #333;
+  background-color: white;
+}
+
+.picker-view {
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: #999;
+  background-color: white;
+  position: relative;
+}
+
+.picker-view.selected {
+  color: #333;
+  border-color: #4a90e2;
+  background-color: rgba(74, 144, 226, 0.05);
+}
+
+.picker-view::after {
+  content: '▼';
+  position: absolute;
+  right: 20rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24rpx;
+  color: #999;
+}
+
+.picker-view.selected::after {
+  color: #4a90e2;
+}
+
+.picker.placeholder {
+  color: #999;
+}
+
+/* 文本域样式 */
+.textarea {
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 200rpx;
+  line-height: 1.4;
+}
+
+.textarea-counter {
+  text-align: right;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 10rpx;
+}
+
+/* 图片上传器 */
+.image-uploader {
+  margin-top: 10rpx;
+}
+
+.image-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.image-item {
+  position: relative;
+  width: 200rpx;
+  height: 200rpx;
+}
+
+.uploaded-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 8rpx;
+  object-fit: cover;
+}
+
+.delete-btn {
+  position: absolute;
+  top: -10rpx;
+  right: -10rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background-color: #dc3545;
+  color: white;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 40rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.upload-btn {
+  width: 200rpx;
+  height: 200rpx;
+  border: 2rpx dashed #ddd;
+  border-radius: 8rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #999;
+  transition: all 0.3s;
+}
+
+.upload-btn:active {
+  border-color: #4a90e2;
+  color: #4a90e2;
+}
+
+.upload-icon {
+  font-size: 60rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.upload-text {
+  font-size: 26rpx;
+}
+
+/* 表单操作按钮 */
+.form-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 40rpx;
+}
+
+.form-actions .btn {
+  flex: 1;
+  margin: 0;
+}
+
+/* 位置选择相关样式 */
+.location-input-group {
+  display: flex;
+  gap: 20rpx;
+  align-items: center;
+}
+
+.location-input {
+  flex: 1;
+}
+
+.btn-location {
+  background-color: #07c160;
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  padding: 20rpx 30rpx;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  white-space: nowrap;
+  min-width: 200rpx;
+}
+
+.btn-location:active {
+  background-color: #06ad56;
+}
+
+.location-icon {
+  font-size: 30rpx;
+}
+
+.location-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150rpx;
+}
+
+.location-hint {
+  font-size: 24rpx;
+  color: #666;
+  margin-top: 10rpx;
+  background-color: #f8f9fa;
+  padding: 10rpx 15rpx;
+  border-radius: 6rpx;
+  border-left: 4rpx solid #07c160;
+}
+
+/* 时间选择器组 */
+.time-picker-group {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 15rpx;
+}
+
+.time-picker {
+  flex: 1;
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: #333;
+  background-color: white;
+  text-align: center;
+}
+
+.time-hint {
+  font-size: 24rpx;
+  color: #666;
+  margin-top: 10rpx;
+  display: block;
+}
+
+/* 位置选择选项样式 */
+.location-options {
+  margin-top: 15rpx;
+}
+
+.location-option-group {
+  margin-bottom: 20rpx;
+}
+
+.location-option-label {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.location-option-buttons {
+  display: flex;
+  gap: 15rpx;
+  flex-wrap: wrap;
+}
+
+.location-option-btn {
+  border: 2rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 15rpx 25rpx;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  font-size: 26rpx;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.location-option-btn.active {
+  border-color: #07c160;
+  background-color: rgba(7, 193, 96, 0.1);
+  color: #07c160;
+}
+
+.location-option-btn:active {
+  opacity: 0.8;
+}
+
+.location-option-icon {
+  font-size: 30rpx;
+}
+
+.location-option-text {
+  font-weight: bold;
+}
+
+.location-method-content {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  background-color: #f8f9fa;
+  border-radius: 8rpx;
+  border: 1rpx solid #eee;
+}
+
+.btn-toggle-map {
+  background-color: #07c160;
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  padding: 20rpx 30rpx;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  width: 100%;
+  justify-content: center;
+}
+
+.btn-toggle-map:active {
+  background-color: #06ad56;
+}
+
+.toggle-map-icon {
+  font-size: 24rpx;
+}
+
+.toggle-map-text {
+  font-weight: bold;
+}
+
+.current-location-info {
+  text-align: center;
+}
+
+.current-location-text {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.btn-get-current {
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  padding: 20rpx 30rpx;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin: 0 auto;
+}
+
+.btn-get-current:active {
+  background-color: #3a80d2;
+}
+
+.get-current-icon {
+  font-size: 30rpx;
+}
+
+.get-current-text {
+  font-weight: bold;
+}
+
+.current-location-hint {
+  font-size: 24rpx;
+  color: #07c160;
+  display: block;
+  margin-top: 15rpx;
+  font-weight: bold;
+}
+
+.location-info-display {
+  margin-top: 20rpx;
+  padding: 25rpx;
+  background-color: #f8f9fa;
+  border-radius: 12rpx;
+  border-left: 6rpx solid #07c160;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+.coord-single-display {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.coord-label {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: bold;
+  min-width: 100rpx;
+  margin-right: 15rpx;
+}
+
+.coord-single-value {
+  font-size: 28rpx;
+  color: #07c160;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+  background-color: white;
+  padding: 12rpx 20rpx;
+  border-radius: 8rpx;
+  border: 2rpx solid #07c160;
+  flex: 1;
+  text-align: center;
+  box-shadow: 0 1rpx 4rpx rgba(7, 193, 96, 0.2);
+  letter-spacing: 1rpx;
+}
+
+.location-info-method {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+  margin-top: 15rpx;
+  padding-top: 15rpx;
+  border-top: 1rpx solid #ddd;
+  font-style: italic;
+}
+
+/* 内嵌地图窗口样式 */
+.map-container {
+  margin-top: 20rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 12rpx;
+  overflow: hidden;
+  background-color: white;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background-color: #07c160;
+  color: white;
+}
+
+.map-title {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.map-close-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 40rpx;
+  font-weight: bold;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.map-close-btn:active {
+  opacity: 0.8;
+}
+
+.map-wrapper {
+  padding: 20rpx;
+}
+
+.map-controls {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 30rpx;
+  border-top: 1rpx solid #eee;
+}
+
+.map-btn {
+  flex: 1;
+  border: none;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  transition: all 0.3s;
+}
+
+.map-btn-primary {
+  background-color: #07c160;
+  color: white;
+}
+
+.map-btn-primary:active {
+  background-color: #06ad56;
+}
+
+.map-btn-secondary {
+  background-color: #f0f0f0;
+  color: #666;
+}
+
+.map-btn-secondary:active {
+  background-color: #e0e0e0;
+}
+
+.map-btn-icon {
+  font-size: 30rpx;
+}
+
+.map-btn-text {
+  font-weight: bold;
+}
+
+.map-info {
+  padding: 15rpx 30rpx;
+  background-color: #f8f9fa;
+  border-top: 1rpx solid #eee;
+}
+
+.map-info-text {
+  font-size: 26rpx;
+  color: #666;
+  margin-right: 10rpx;
+}
+
+.map-info-coord {
+  font-size: 26rpx;
+  color: #07c160;
+  font-weight: bold;
+}
+
+/* 表单输入框优化 */
+.input {
+  min-height: 80rpx;
+  line-height: 1.4;
+  font-size: 28rpx;
+  color: #333;
+  display: flex;
+  align-items: center;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+}
+
+.input::placeholder {
+  color: #999;
+  font-size: 28rpx; /* 与输入框字体大小一致 */
+  opacity: 0.8;
+  line-height: normal; /* 重置行高 */
+}
+
+/* 时间选择器优化 */
+.time-picker {
+  min-height: 80rpx;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.time-picker:empty::before {
+  content: attr(data-placeholder);
+  color: #999;
+  font-size: 26rpx;
+}
+
+/* 按钮文本优化 */
+.btn {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 30rpx;
+  font-weight: bold;
+  min-height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 位置选项按钮优化 */
+.location-option-btn {
+  min-height: 80rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 26rpx;
+}
+
+.location-option-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120rpx;
+}
+
+/* 地图按钮优化 */
+.map-btn {
+  min-height: 80rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.map-btn-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150rpx;
+}
+
+/* 文本域优化 */
+.textarea {
+  min-height: 200rpx;
+  line-height: 1.4;
+  font-size: 28rpx;
+  color: #333;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+.textarea::placeholder {
+  color: #999;
+  font-size: 28rpx; /* 与文本域字体大小一致 */
+  opacity: 0.8;
+  line-height: normal; /* 重置行高 */
+}
+
+/* 图片上传按钮优化 */
+.upload-btn {
+  min-height: 200rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150rpx;
+  text-align: center;
+}
+
+/* 表单操作按钮优化 */
+.form-actions .btn {
+  min-height: 90rpx;
+  font-size: 32rpx;
+}
+
+/* 响应式调整 */
+@media (max-width: 750rpx) {
+  .type-options {
+    flex-direction: column;
+  }
+  
+  .image-item,
+  .upload-btn {
+    width: 180rpx;
+    height: 180rpx;
+  }
+  
+  .location-input-group {
+    flex-direction: column;
+    gap: 15rpx;
+  }
+  
+  .btn-location {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .location-text {
+    max-width: none;
+  }
+  
+  .map-controls {
+    flex-direction: column;
+  }
+  
+  /* 移动端字体调整 */
+  .input {
+    font-size: 30rpx;
+    min-height: 90rpx;
+  }
+  
+  .input::placeholder {
+    font-size: 28rpx;
+  }
+  
+  .time-picker {
+    font-size: 30rpx;
+    min-height: 90rpx;
+  }
+  
+  .btn {
+    font-size: 32rpx;
+    min-height: 90rpx;
+  }
+  
+  .textarea {
+    font-size: 30rpx;
+    min-height: 220rpx;
+  }
+  
+  .textarea::placeholder {
+    font-size: 28rpx;
+  }
+}
+
+/* 管理员表单样式 */
+.user-search-container {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 15rpx;
+}
+
+.user-search-input {
+  flex: 1;
+}
+
+.user-search-btn {
+  min-width: 150rpx;
+  white-space: nowrap;
+}
+
+.search-results {
+  margin-top: 20rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.search-results-title {
+  display: block;
+  padding: 15rpx 20rpx;
+  background-color: #f8f9fa;
+  font-size: 26rpx;
+  color: #333;
+  font-weight: bold;
+  border-bottom: 1rpx solid #ddd;
+}
+
+.user-list {
+  max-height: 300rpx;
+  overflow-y: auto;
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  border-bottom: 1rpx solid #eee;
+  transition: background-color 0.3s;
+}
+
+.user-item:last-child {
+  border-bottom: none;
+}
+
+.user-item:active {
+  background-color: #f0f0f0;
+}
+
+.user-name {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.user-phone {
+  flex: 1;
+  font-size: 26rpx;
+  color: #666;
+  text-align: center;
+}
+
+.user-select {
+  min-width: 100rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #4a90e2;
+  font-weight: bold;
+}
+
+.selected-user {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  background-color: #f8f9fa;
+  border-radius: 8rpx;
+  border: 1rpx solid #ddd;
+}
+
+.selected-user-label {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.selected-user-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.selected-user-name {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.btn-small {
+  min-height: 60rpx;
+  font-size: 24rpx;
+  padding: 0 20rpx;
+}
+
+/* 管理员广播表单样式 */
+.admin-form-section {
+  margin-top: 30rpx;
+  padding-top: 30rpx;
+  border-top: 2rpx solid #eee;
+}
+
+/* 响应式调整 */
+@media (max-width: 750rpx) {
+  .user-search-container {
+    flex-direction: column;
+  }
+  
+  .user-search-btn {
+    width: 100%;
+  }
+  
+  .user-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10rpx;
+  }
+  
+  .user-name,
+  .user-phone,
+  .user-select {
+    width: 100%;
+    text-align: left;
+  }
+  
+  .selected-user-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15rpx;
+  }
+  
+  .btn-small {
+    width: 100%;
+  }
+}

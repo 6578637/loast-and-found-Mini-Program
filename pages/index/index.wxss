@@ -1,0 +1,863 @@
+/* pages/index/index.wxss */
+
+/* 模块选择器 */
+.module-selector {
+  display: flex;
+  background-color: white;
+  border-radius: 12rpx;
+  margin: 20rpx 0;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.module-tab {
+  flex: 1;
+  text-align: center;
+  padding: 25rpx 0;
+  font-size: 30rpx;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.module-tab.active {
+  background-color: #4a90e2;
+  color: white;
+  font-weight: bold;
+}
+
+/* 用户信息 */
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  border: 2rpx solid #4a90e2;
+}
+
+/* 分区头部 */
+.section {
+  margin-top: 30rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.section-more {
+  font-size: 26rpx;
+  color: #4a90e2;
+}
+
+/* 物品卡片 */
+.item-card {
+  margin-bottom: 20rpx;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.item-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+}
+
+.item-content {
+  display: flex;
+}
+
+.item-image {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 8rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.item-category,
+.item-location,
+.item-time {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.item-desc {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 10rpx;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* 快速操作 */
+.quick-actions {
+  margin-top: 40rpx;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-buttons .btn {
+  flex: 1;
+  margin: 0;
+}
+
+/* 响应式调整 */
+@media (max-width: 750rpx) {
+  .item-content {
+    flex-direction: column;
+  }
+  
+  .item-image {
+    width: 100%;
+    height: 300rpx;
+    margin-right: 0;
+    margin-bottom: 20rpx;
+  }
+}
+
+/* 模态框样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 40rpx;
+}
+
+.modal-content {
+  background-color: white;
+  border-radius: 20rpx;
+  width: 100%;
+  max-width: 700rpx;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 50rpx;
+  color: #999;
+  line-height: 1;
+  padding: 0 10rpx;
+}
+
+.modal-body {
+  padding: 30rpx;
+}
+
+/* 详情图片 */
+.detail-image {
+  width: 100%;
+  height: 300rpx;
+  border-radius: 12rpx;
+  margin-bottom: 30rpx;
+}
+
+/* 详情部分 */
+.detail-section {
+  margin-bottom: 30rpx;
+}
+
+.detail-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15rpx;
+  display: block;
+}
+
+.detail-tags {
+  display: flex;
+  gap: 15rpx;
+}
+
+/* 详情信息 */
+.detail-info {
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 25rpx;
+  margin-bottom: 30rpx;
+}
+
+.info-item {
+  display: flex;
+  margin-bottom: 15rpx;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #666;
+  width: 120rpx;
+  flex-shrink: 0;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #333;
+  flex: 1;
+}
+
+/* 联系发布者区域 */
+.contact-section {
+  border-top: 2rpx solid #f0f0f0;
+  padding-top: 30rpx;
+}
+
+.contact-section .section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.message-input {
+  width: 100%;
+  height: 200rpx;
+  background-color: #f9f9f9;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 15rpx;
+  box-sizing: border-box;
+}
+
+.message-counter {
+  font-size: 24rpx;
+  color: #999;
+  text-align: right;
+  display: block;
+  margin-bottom: 25rpx;
+}
+
+.send-btn {
+  width: 100%;
+}
+
+/* 我发布的标记样式 */
+.item-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.tag-mine {
+  background-color: #ff9800 !important;
+  color: white !important;
+  font-size: 22rpx !important;
+  padding: 4rpx 12rpx !important;
+  border-radius: 20rpx !important;
+}
+
+/* 自己发布的物品卡片样式 */
+.my-item {
+  border-left: 8rpx solid #ff9800;
+  background-color: #fffaf0;
+}
+
+/* 物品操作按钮 */
+.item-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.btn-danger {
+  background-color: #ff4444;
+  color: white;
+  border: none;
+}
+
+.btn-danger:active {
+  background-color: #cc0000;
+}
+
+.btn-small {
+  font-size: 24rpx;
+  padding: 10rpx 20rpx;
+  min-width: 120rpx;
+}
+
+/* 标签通用样式 */
+.tag {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  font-weight: normal;
+}
+
+.tag-info {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.tag-warning {
+  background-color: #fff3e0;
+  color: #f57c00;
+}
+
+.tag-success {
+  background-color: #e8f5e9;
+  color: #388e3c;
+}
+
+/* ========== 筛选区域样式 ========== */
+
+.filter-section-container {
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 25rpx;
+  margin: 20rpx 0;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 筛选区域 */
+.filter-section {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15rpx;
+  margin-bottom: 20rpx;
+}
+
+.filter-label {
+  font-size: 26rpx;
+  color: #666;
+  flex-shrink: 0;
+}
+
+.date-picker {
+  flex: 1;
+  min-width: 200rpx;
+}
+
+.picker-text {
+  height: 70rpx;
+  background-color: #f9f9f9;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 35rpx;
+  padding: 0 25rpx;
+  font-size: 26rpx;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.picker-text:active {
+  background-color: #f0f0f0;
+}
+
+.date-separator {
+  font-size: 26rpx;
+  color: #999;
+  flex-shrink: 0;
+}
+
+.filter-btn {
+  height: 70rpx;
+  background-color: #5cb85c;
+  color: white;
+  border: none;
+  border-radius: 35rpx;
+  font-size: 26rpx;
+  padding: 0 25rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.filter-btn:active {
+  background-color: #4cae4c;
+}
+
+.filter-btn:disabled {
+  background-color: #cccccc;
+  color: #999999;
+}
+
+.reset-btn {
+  background-color: #f0ad4e;
+}
+
+.reset-btn:active {
+  background-color: #ec971f;
+}
+
+/* 筛选状态提示 */
+.filter-status {
+  padding: 15rpx 0;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.searching-text {
+  font-size: 26rpx;
+  color: #4a90e2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.filter-info {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* 响应式调整 */
+@media (max-width: 750rpx) {
+  .filter-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .date-picker {
+    min-width: auto;
+  }
+  
+  .filter-label {
+    width: 100%;
+    margin-bottom: 10rpx;
+  }
+  
+  .date-separator {
+    text-align: center;
+    margin: 5rpx 0;
+  }
+  
+  .filter-btn {
+    width: 100%;
+    margin-top: 10rpx;
+  }
+}
+
+/* ========== 地图相关样式 ========== */
+
+/* 地图区域 */
+.map-section {
+  margin-bottom: 30rpx;
+  padding-bottom: 30rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.map-section .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.map-section .section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.map-toggle-btn {
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  padding: 10rpx 20rpx;
+  min-width: 120rpx;
+  text-align: center;
+}
+
+.map-toggle-btn:active {
+  background-color: #3a7bc8;
+}
+
+.map-toggle-btn:disabled {
+  background-color: #cccccc;
+  color: #999999;
+}
+
+/* 位置加载状态 */
+.location-loading {
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 25rpx;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-text::before {
+  content: "⏳";
+  margin-right: 10rpx;
+  font-size: 28rpx;
+}
+
+/* 无位置信息提示 */
+.no-location-info {
+  background-color: #fff3e0;
+  border-radius: 12rpx;
+  padding: 25rpx;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.no-location-text {
+  font-size: 26rpx;
+  color: #f57c00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.no-location-text::before {
+  content: "📍";
+  margin-right: 10rpx;
+  font-size: 28rpx;
+}
+
+/* 位置信息显示 */
+.location-info {
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 25rpx;
+  margin-bottom: 20rpx;
+}
+
+.location-label {
+  font-size: 26rpx;
+  color: #666;
+  margin-right: 15rpx;
+}
+
+.location-coord {
+  font-size: 26rpx;
+  color: #333;
+  font-family: monospace;
+  background-color: #f0f0f0;
+  padding: 5rpx 10rpx;
+  border-radius: 6rpx;
+}
+
+/* 地图容器 */
+.map-container {
+  background-color: white;
+  border-radius: 12rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 20rpx;
+}
+
+.map-wrapper {
+  width: 100%;
+  height: 250rpx;
+  overflow: hidden;
+}
+
+.map-info {
+  background-color: #f9f9f9;
+  padding: 20rpx;
+  border-top: 1rpx solid #e0e0e0;
+}
+
+.map-info-text {
+  font-size: 24rpx;
+  color: #666;
+  margin-right: 10rpx;
+}
+
+.map-info-coord {
+  font-size: 24rpx;
+  color: #333;
+  font-family: monospace;
+}
+
+/* 响应式调整 */
+@media (max-width: 750rpx) {
+  .map-wrapper {
+    height: 300rpx;
+  }
+  
+  .location-info {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .location-label {
+    margin-bottom: 10rpx;
+  }
+}
+
+/* ========== 关键词筛选样式 ========== */
+
+.keyword-filter-section {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.keyword-input {
+  flex: 1;
+  height: 70rpx;
+  background-color: #f9f9f9;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 35rpx;
+  padding: 0 25rpx;
+  font-size: 26rpx;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.keyword-input::placeholder {
+  color: #999;
+  font-size: 24rpx;
+}
+
+.keyword-filter-btn {
+  background-color: #4a90e2;
+}
+
+.keyword-filter-btn:active {
+  background-color: #3a80d2;
+}
+
+.keyword-filter-btn:disabled {
+  background-color: #cccccc;
+  color: #999999;
+}
+
+/* 响应式调整 - 关键词筛选 */
+@media (max-width: 750rpx) {
+  .keyword-filter-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .keyword-input {
+    width: 100%;
+    margin-bottom: 10rpx;
+  }
+  
+  .keyword-filter-btn {
+    width: 100%;
+  }
+}
+
+/* ========== 位置筛选样式 ========== */
+
+.location-filter-section {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.location-select-btn {
+  background-color: #5bc0de;
+}
+
+.location-select-btn:active {
+  background-color: #46b8da;
+}
+
+.distance-picker {
+  flex: 1;
+  min-width: 120rpx;
+}
+
+.location-filter-btn {
+  background-color: #5cb85c;
+}
+
+.location-filter-btn:active {
+  background-color: #4cae4c;
+}
+
+.location-filter-btn:disabled {
+  background-color: #cccccc;
+  color: #999999;
+}
+
+.clear-location-btn {
+  background-color: #f0ad4e;
+}
+
+.clear-location-btn:active {
+  background-color: #ec971f;
+}
+
+/* 位置筛选状态提示 */
+.location-filter-status {
+  padding: 15rpx 0;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.location-filter-info {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* 位置筛选地图模态框 */
+.location-filter-map-modal {
+  max-width: 800rpx;
+}
+
+.map-actions {
+  display: flex;
+  gap: 15rpx;
+  margin-bottom: 20rpx;
+  flex-wrap: wrap;
+}
+
+.map-actions .btn {
+  flex: 1;
+  min-width: 150rpx;
+}
+
+.map-instructions {
+  margin-top: 20rpx;
+  padding: 15rpx;
+  background-color: #f9f9f9;
+  border-radius: 8rpx;
+  text-align: center;
+}
+
+.instruction-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 响应式调整 - 位置筛选 */
+@media (max-width: 750rpx) {
+  .location-filter-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .location-select-btn,
+  .distance-picker,
+  .location-filter-btn,
+  .clear-location-btn {
+    width: 100%;
+    margin-bottom: 10rpx;
+  }
+  
+  .map-actions {
+    flex-direction: column;
+  }
+  
+  .map-actions .btn {
+    width: 100%;
+  }
+}
+
+/* ========== 多图显示样式 ========== */
+
+.image-gallery {
+  position: relative;
+  margin-bottom: 30rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  background-color: #f9f9f9;
+}
+
+.image-swiper {
+  width: 100%;
+  height: 300rpx;
+}
+
+.image-swiper .detail-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  margin-bottom: 0;
+}
+
+.image-counter {
+  position: absolute;
+  bottom: 20rpx;
+  right: 20rpx;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  z-index: 10;
+}
+
+.counter-text {
+  color: white;
+  font-size: 24rpx;
+}
+
+/* 响应式调整 - 多图显示 */
+@media (max-width: 750rpx) {
+  .image-swiper {
+    height: 350rpx;
+  }
+}

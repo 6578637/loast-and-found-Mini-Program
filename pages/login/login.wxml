@@ -1,0 +1,59 @@
+<!--pages/login/login.wxml-->
+<view class="container">
+  <!-- 登录表单 -->
+  <view class="card login-form">
+    <text class="form-title">用户登录</text>
+    
+    <!-- 用户名 -->
+    <view class="input-group">
+      <text class="input-label">用户名</text>
+      <input 
+        class="input" 
+        placeholder="请输入用户名" 
+        value="{{username}}" 
+        bindinput="onUsernameInput"
+      />
+    </view>
+
+    <!-- 密码 -->
+    <view class="input-group">
+      <text class="input-label">密码</text>
+      <view class="password-input">
+        <input 
+          class="input" 
+          placeholder="请输入密码" 
+          password="{{!showPassword}}" 
+          value="{{password}}" 
+          bindinput="onPasswordInput"
+        />
+        <text class="toggle-password" bindtap="togglePassword">
+          {{showPassword ? '👁️' : '👁️‍🗨️'}}
+        </text>
+      </view>
+    </view>
+
+    <!-- 登录按钮 -->
+    <button 
+      class="btn btn-primary login-btn" 
+      bindtap="login" 
+      disabled="{{isLoggingIn}}"
+    >
+      {{isLoggingIn ? '登录中...' : '登录'}}
+    </button>
+
+    <!-- 注册和忘记密码链接 -->
+    <view class="auth-links">
+      <text class="auth-link" bindtap="navigateToRegister">注册账号</text>
+      <text class="auth-link" bindtap="navigateToForgotPassword">忘记密码？</text>
+    </view>
+  </view>
+
+  <!-- 欢迎信息 -->
+  <view class="card welcome-card">
+    <text class="welcome-title">欢迎使用失物招领</text>
+    <text class="welcome-desc">
+      这是一个帮助用户寻找丢失物品和归还捡到物品的平台。
+      请登录后使用完整功能。
+    </text>
+  </view>
+</view>

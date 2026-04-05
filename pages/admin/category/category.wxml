@@ -1,0 +1,94 @@
+<!--pages/admin/category/category.wxml-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">失物类别管理</text>
+    <text class="page-subtitle">管理物品分类，支持增删查操作</text>
+  </view>
+
+  <!-- 搜索和添加区域 -->
+  <view class="card action-bar">
+    <view class="search-box">
+      <input 
+        class="search-input" 
+        placeholder="搜索分类名称" 
+        value="{{searchKeyword}}" 
+        bindinput="onSearchInput"
+      />
+      <text class="search-icon">🔍</text>
+    </view>
+    
+    <button class="btn btn-primary add-btn" bindtap="toggleAddForm">
+      {{showAddForm ? '取消添加' : '+ 添加分类'}}
+    </button>
+  </view>
+
+  <!-- 添加分类表单 -->
+  <view class="card add-form" wx:if="{{showAddForm}}">
+    <text class="form-title">添加新分类</text>
+    <view class="input-group">
+      <text class="input-label">分类名称 *</text>
+      <input 
+        class="input" 
+        placeholder="请输入分类名称" 
+        value="{{newCategory.name}}" 
+        bindinput="onCategoryNameInput"
+      />
+    </view>
+    <view class="form-actions">
+      <button class="btn btn-secondary" bindtap="toggleAddForm">取消</button>
+      <button class="btn btn-primary" bindtap="addCategory">确认添加</button>
+    </view>
+  </view>
+
+  <!-- 分类列表 -->
+  <view class="category-list">
+    <text class="list-title">分类列表（共 {{getFilteredCategories().length}} 个）</text>
+    
+    <view wx:if="{{getFilteredCategories().length > 0}}">
+      <view 
+        class="card category-item" 
+        wx:for="{{getFilteredCategories()}}" 
+        wx:key="id"
+      >
+        <view class="category-info">
+          <text class="category-name">{{item.name}}</text>
+          <view class="category-meta">
+            <text class="meta-item">添加：{{item.createTime}}</text>
+            <text class="meta-item">更新：{{item.updateTime}}</text>
+          </view>
+        </view>
+        <view class="category-actions">
+          <button 
+            class="btn-delete" 
+            data-id="{{item.id}}" 
+            bindtap="deleteCategory"
+          >
+            删除
+          </button>
+        </view>
+      </view>
+    </view>
+    
+    <view wx:else class="empty-state">
+      <text class="empty-icon">📁</text>
+      <text class="empty-text" wx:if="{{searchKeyword}}">
+        未找到匹配"{{searchKeyword}}"的分类
+      </text>
+      <text class="empty-text" wx:else>
+        暂无分类数据，点击上方"添加分类"按钮创建
+      </text>
+    </view>
+  </view>
+
+  <!-- 操作提示 -->
+  <view class="card tips-card">
+    <text class="tips-title">💡 操作提示</text>
+    <view class="tips-list">
+      <text class="tip">1. 点击"添加分类"按钮创建新分类</text>
+      <text class="tip">2. 在搜索框中输入关键词可快速查找分类</text>
+      <text class="tip">3. 点击"删除"按钮可删除不需要的分类</text>
+      <text class="tip">4. 删除分类前请确保没有物品使用该分类</text>
+    </view>
+  </view>
+</view>

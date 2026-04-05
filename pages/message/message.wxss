@@ -1,0 +1,274 @@
+/* pages/message/message.wxss */
+
+/* 消息类型选择器 */
+.message-type-selector {
+  display: flex;
+  background-color: white;
+  border-radius: 12rpx;
+  margin: 20rpx 0;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.type-tab {
+  flex: 1;
+  text-align: center;
+  padding: 25rpx 0;
+  font-size: 30rpx;
+  color: #666;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.type-tab.active {
+  background-color: #4a90e2;
+  color: white;
+  font-weight: bold;
+}
+
+.type-text {
+  display: inline-block;
+}
+
+.type-badge {
+  position: absolute;
+  top: 10rpx;
+  right: 30rpx;
+  background-color: #dc3545;
+  color: white;
+  font-size: 20rpx;
+  padding: 4rpx 10rpx;
+  border-radius: 20rpx;
+  min-width: 30rpx;
+  text-align: center;
+}
+
+/* 消息列表 */
+.message-list {
+  margin-top: 20rpx;
+}
+
+.message-item {
+  margin-bottom: 20rpx;
+  transition: all 0.3s;
+}
+
+.message-item.unread {
+  border-left: 8rpx solid #4a90e2;
+  background-color: rgba(74, 144, 226, 0.05);
+}
+
+.message-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  border: 2rpx solid #eee;
+}
+
+.sender-info {
+  flex: 1;
+}
+
+.sender-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 5rpx;
+}
+
+.message-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.message-status {
+  margin-left: 20rpx;
+}
+
+.message-content {
+  margin-bottom: 20rpx;
+}
+
+.item-reference {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.message-text {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.message-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20rpx;
+  border-top: 1rpx solid #eee;
+  padding-top: 20rpx;
+}
+
+.btn-reply,
+.btn-delete {
+  padding: 12rpx 30rpx;
+  border-radius: 6rpx;
+  font-size: 26rpx;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-reply {
+  background-color: #4a90e2;
+  color: white;
+}
+
+.btn-delete {
+  background-color: #f8f9fa;
+  color: #666;
+  border: 1rpx solid #ddd;
+}
+
+.btn-reply:active {
+  background-color: #3a80d2;
+}
+
+.btn-delete:active {
+  background-color: #e9ecef;
+}
+
+/* 消息详情 */
+.message-detail {
+  margin-top: 30rpx;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.detail-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.close-btn {
+  font-size: 40rpx;
+  color: #999;
+  cursor: pointer;
+  padding: 0 20rpx;
+}
+
+.close-btn:active {
+  color: #666;
+}
+
+.detail-content {
+  margin-bottom: 30rpx;
+}
+
+.detail-item {
+  display: flex;
+  margin-bottom: 15rpx;
+}
+
+.detail-label {
+  font-size: 28rpx;
+  color: #666;
+  width: 120rpx;
+  flex-shrink: 0;
+}
+
+.detail-value {
+  font-size: 28rpx;
+  color: #333;
+  flex: 1;
+}
+
+.detail-message {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #eee;
+}
+
+.detail-text {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.5;
+  margin-top: 10rpx;
+  display: block;
+}
+
+/* 回复区域 */
+.reply-section {
+  margin-top: 30rpx;
+  padding-top: 30rpx;
+  border-top: 1rpx solid #eee;
+}
+
+.reply-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.reply-input {
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 200rpx;
+  line-height: 1.4;
+  margin-bottom: 10rpx;
+}
+
+.reply-counter {
+  text-align: right;
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.reply-section .btn {
+  margin: 0;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.empty-text {
+  font-size: 28rpx;
+}

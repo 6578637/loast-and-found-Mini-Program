@@ -1,0 +1,103 @@
+<!--pages/profile/info/info.wxml-->
+<view class="container">
+  <!-- 用户头像 -->
+  <view class="avatar-section">
+    <view class="avatar-wrapper">
+      <image src="{{localAvatar || userInfo.avatarUrl || '/images/user-avatar.jpg'}}" class="avatar-image" mode="aspectFill"></image>
+      <button class="change-avatar-btn" bindtap="changeAvatar">更换头像</button>
+    </view>
+    <text class="avatar-hint" wx:if="{{localAvatar}}">（本地头像）</text>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="card info-card">
+    <view class="section-header">
+      <text class="section-title">基本信息</text>
+    </view>
+    
+    <!-- 用户名 -->
+    <view class="info-item">
+      <text class="info-label">用户名</text>
+      <input 
+        class="info-input" 
+        value="{{userInfo.username}}" 
+        placeholder="请输入用户名"
+        bindinput="onUsernameInput"
+        maxlength="20"
+      />
+    </view>
+    
+    <!-- 手机号 -->
+    <view class="info-item">
+      <text class="info-label">手机号</text>
+      <text class="info-value">{{userInfo.phone || '未设置'}}</text>
+    </view>
+    
+    <!-- 邮箱 -->
+    <view class="info-item">
+      <text class="info-label">邮箱</text>
+      <input 
+        class="info-input" 
+        value="{{userInfo.email}}" 
+        placeholder="请输入邮箱"
+        bindinput="onEmailInput"
+        type="email"
+      />
+    </view>
+    
+    <!-- 用户ID -->
+    <view class="info-item">
+      <text class="info-label">用户ID</text>
+      <text class="info-value">{{userInfo.id || '未知'}}</text>
+    </view>
+    
+    <!-- 用户角色 -->
+    <view class="info-item">
+      <text class="info-label">用户角色</text>
+      <text class="info-value role-value {{userInfo.isAdmin ? 'admin' : 'user'}}">
+        {{userInfo.isAdmin ? '管理员' : '普通用户'}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 账户信息 -->
+  <view class="card info-card">
+    <view class="section-header">
+      <text class="section-title">账户信息</text>
+    </view>
+    
+    <!-- 注册时间 -->
+    <view class="info-item">
+      <text class="info-label">注册时间</text>
+      <text class="info-value">{{registerTime || '未知'}}</text>
+    </view>
+    
+    <!-- 最后登录 -->
+    <view class="info-item">
+      <text class="info-label">最后登录</text>
+      <text class="info-value">{{lastLogin || '从未登录'}}</text>
+    </view>
+    
+    <!-- 账户状态 -->
+    <view class="info-item">
+      <text class="info-label">账户状态</text>
+      <text class="info-value status-value {{userInfo.isActive ? 'active' : 'inactive'}}">
+        {{userInfo.isActive ? '正常' : '已禁用'}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-section">
+    <button class="btn btn-primary save-btn" bindtap="saveUserInfo" disabled="{{saving}}">
+      {{saving ? '保存中...' : '保存修改'}}
+    </button>
+  </view>
+
+  <!-- 保存状态提示 -->
+  <view class="status-message" wx:if="{{saveMessage}}">
+    <text class="status-text {{saveSuccess ? 'success' : 'error'}}">
+      {{saveMessage}}
+    </text>
+  </view>
+</view>

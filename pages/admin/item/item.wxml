@@ -1,0 +1,134 @@
+<!--pages/admin/item/item.wxml-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">物品信息管理</text>
+    <text class="page-subtitle">管理所有发布的物品信息</text>
+  </view>
+
+  <!-- 搜索区域 -->
+  <view class="card search-bar">
+    <view class="search-row">
+      <input 
+        class="search-input" 
+        placeholder="搜索物品名称或发布用户" 
+        value="{{searchKeyword}}" 
+        bindinput="onSearchInput"
+      />
+      <picker 
+        range="{{categories}}" 
+        value="{{categories.indexOf(searchCategory)}}" 
+        bindchange="onCategoryChange"
+      >
+        <view class="category-picker {{searchCategory ? '' : 'placeholder'}}">
+          {{searchCategory || '全部分类'}}
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 物品列表 -->
+  <view class="item-list">
+    <text class="list-title">物品列表（共 {{getFilteredItems().length}} 个）</text>
+    
+    <view wx:if="{{getFilteredItems().length > 0}}">
+      <view 
+        class="card item-card" 
+        wx:for="{{getFilteredItems()}}" 
+        wx:key="id"
+      >
+        <view class="item-header">
+          <text class="item-title">{{item.title}}</text>
+          <text class="item-status {{item.status === '在架' ? 'status-active' : 'status-inactive'}}">
+            {{item.status}}
+          </text>
+        </view>
+        
+        <view class="item-info">
+          <text class="info-item">分类：{{item.category}}</text>
+          <text class="info-item">发布用户：{{item.user}}</text>
+          <text class="info-item">发布时间：{{item.publishTime}}</text>
+        </view>
+        
+        <view class="item-actions">
+          <button class="btn-view" data-id="{{item.id}}" bindtap="viewItemDetail">
+            查看详情
+          </button>
+          <button 
+            class="btn-status {{item.status === '在架' ? 'btn-inactive' : 'btn-active'}}" 
+            data-id="{{item.id}}" 
+            bindtap="toggleItemStatus"
+          >
+            {{item.status === '在架' ? '下架' : '上架'}}
+          </button>
+          <button class="btn-delete" data-id="{{item.id}}" bindtap="deleteItem">
+            删除
+          </button>
+        </view>
+      </view>
+    </view>
+    
+    <view wx:else class="empty-state">
+      <text class="empty-icon">📦</text>
+      <text class="empty-text" wx:if="{{searchKeyword || searchCategory}}">
+        未找到匹配的物品
+      </text>
+      <text class="empty-text" wx:else>
+        暂无物品数据
+      </text>
+    </view>
+  </view>
+
+  <!-- 物品详情 -->
+  <view class="item-detail" wx:if="{{selectedItem}}">
+    <view class="card detail-card">
+      <view class="detail-header">
+        <text class="detail-title">物品详情</text>
+        <text class="close-btn" bindtap="viewItemDetail" data-id="">×</text>
+      </view>
+      
+      <view class="detail-content">
+        <view class="detail-section">
+          <text class="section-title">基本信息</text>
+          <view class="detail-row">
+            <text class="detail-label">物品名称：</text>
+            <text class="detail-value">{{selectedItem.title}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">物品分类：</text>
+            <text class="detail-value">{{selectedItem.category}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">发布用户：</text>
+            <text class="detail-value">{{selectedItem.user}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">发布时间：</text>
+            <text class="detail-value">{{selectedItem.publishTime}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">物品状态：</text>
+            <text class="detail-value {{selectedItem.status === '在架' ? 'status-active' : 'status-inactive'}}">
+              {{selectedItem.status}}
+            </text>
+          </view>
+        </view>
+        
+        <view class="detail-section" wx:if="{{selectedItem.images && selectedItem.images.length > 0}}">
+          <text class="section-title">物品图片</text>
+          <view class="image-grid">
+            <image 
+              wx:for="{{selectedItem.images}}" 
+              wx:key="index" 
+              src="{{item}}" 
+              class="detail-image" 
+              mode="aspectFill"
+              data-src="{{item}}" 
+              bindtap="previewImage"
+            />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

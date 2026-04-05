@@ -1,0 +1,169 @@
+/* pages/profile/profile.wxss */
+
+/* 用户卡片 */
+.user-card {
+  margin-bottom: 30rpx;
+}
+
+.user-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid #4a90e2;
+  margin-right: 30rpx;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.user-id {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 5rpx;
+}
+
+.user-role {
+  display: inline-block;
+  font-size: 24rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  background-color: #e9f7fe;
+  color: #4a90e2;
+}
+
+/* 用户统计数据 */
+.user-stats {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1rpx solid #eee;
+  padding-top: 30rpx;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #4a90e2;
+  display: block;
+  margin-bottom: 5rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 登录提示 */
+.login-prompt {
+  text-align: center;
+  padding: 50rpx 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.prompt-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.prompt-desc {
+  font-size: 28rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 40rpx;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 30rpx;
+}
+
+.auth-buttons .btn {
+  flex: 1;
+  margin: 0;
+}
+
+/* 功能菜单 */
+.menu-section {
+  margin-bottom: 40rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.menu-list {
+  background-color: white;
+  border-radius: 12rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #eee;
+  transition: background-color 0.3s;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item:active {
+  background-color: #f8f9fa;
+}
+
+.menu-icon {
+  font-size: 40rpx;
+  margin-right: 25rpx;
+  width: 50rpx;
+  text-align: center;
+}
+
+.menu-text {
+  font-size: 30rpx;
+  color: #333;
+  flex: 1;
+}
+
+.menu-arrow {
+  font-size: 40rpx;
+  color: #999;
+  margin-left: 20rpx;
+}
+
+/* 操作按钮 */
+.action-section {
+  margin-top: 40rpx;
+}
+
+.action-section .btn {
+  margin: 0;
+}

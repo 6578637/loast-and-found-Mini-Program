@@ -1,0 +1,122 @@
+/* pages/register/register.wxss */
+
+/* 注册表单 */
+.register-form {
+  margin-bottom: 30rpx;
+}
+
+.form-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  display: block;
+  margin-bottom: 40rpx;
+}
+
+/* 输入提示文本 */
+.input-hint {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 10rpx;
+  display: block;
+}
+
+/* 密码输入框 */
+.password-input {
+  position: relative;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 20rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 30rpx;
+  color: #999;
+  cursor: pointer;
+  padding: 10rpx;
+}
+
+.toggle-password:active {
+  color: #666;
+}
+
+/* 注册按钮 */
+.register-btn {
+  margin-top: 40rpx;
+}
+
+/* 协议复选框 */
+.agreement {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 30rpx;
+  padding: 20rpx;
+  background-color: #f8f9fa;
+  border-radius: 8rpx;
+}
+
+.checkbox {
+  margin-right: 15rpx;
+  margin-top: 5rpx;
+}
+
+.agreement-text {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.agreement-link {
+  color: #4a90e2;
+}
+
+.agreement-link:active {
+  color: #3a80d2;
+  text-decoration: underline;
+}
+
+/* 登录链接 */
+.login-link {
+  text-align: center;
+  margin-top: 30rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #eee;
+}
+
+.login-link-text {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.login-link-btn {
+  color: #4a90e2;
+  font-weight: bold;
+}
+
+.login-link-btn:active {
+  color: #3a80d2;
+  text-decoration: underline;
+}
+
+/* 欢迎信息 */
+.welcome-card {
+  text-align: center;
+  margin-top: 30rpx;
+}
+
+.welcome-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.welcome-desc {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+}

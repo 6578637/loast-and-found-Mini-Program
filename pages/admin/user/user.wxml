@@ -1,0 +1,123 @@
+<!--pages/admin/user/user.wxml-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">用户管理</text>
+    <text class="page-subtitle">管理系统所有注册用户</text>
+  </view>
+
+  <!-- 搜索区域 -->
+  <view class="card search-bar">
+    <view class="search-box">
+      <input 
+        class="search-input" 
+        placeholder="搜索用户名、手机号或邮箱" 
+        value="{{searchKeyword}}" 
+        bindinput="onSearchInput"
+      />
+      <text class="search-icon">🔍</text>
+    </view>
+  </view>
+
+  <!-- 用户列表 -->
+  <view class="user-list">
+    <text class="list-title">用户列表（共 {{getFilteredUsers().length}} 个）</text>
+    
+    <view wx:if="{{getFilteredUsers().length > 0}}">
+      <view 
+        class="card user-card" 
+        wx:for="{{getFilteredUsers()}}" 
+        wx:key="id"
+      >
+        <view class="user-header">
+          <view class="user-avatar">
+            <text class="avatar-text">{{item.username.charAt(0)}}</text>
+          </view>
+          <view class="user-info">
+            <text class="user-name">{{item.username}}</text>
+            <text class="user-contact">{{item.phone}} | {{item.email}}</text>
+          </view>
+        </view>
+        
+        <view class="user-details">
+          <view class="detail-row">
+            <text class="detail-label">注册时间：</text>
+            <text class="detail-value">{{item.registerTime}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">最后登录：</text>
+            <text class="detail-value">{{item.lastLogin}}</text>
+          </view>
+        </view>
+        
+        <view class="user-actions">
+          <button class="btn-view" data-id="{{item.id}}" bindtap="viewUserDetail">
+            查看详情
+          </button>
+          <button class="btn-delete" data-id="{{item.id}}" bindtap="deleteUser">
+            删除用户
+          </button>
+        </view>
+      </view>
+    </view>
+    
+    <view wx:else class="empty-state">
+      <text class="empty-icon">👥</text>
+      <text class="empty-text" wx:if="{{searchKeyword}}">
+        未找到匹配的用户
+      </text>
+      <text class="empty-text" wx:else>
+        暂无用户数据
+      </text>
+    </view>
+  </view>
+
+  <!-- 用户详情 -->
+  <view class="user-detail" wx:if="{{selectedUser}}">
+    <view class="card detail-card">
+      <view class="detail-header">
+        <text class="detail-title">用户详情</text>
+        <text class="close-btn" bindtap="viewUserDetail" data-id="">×</text>
+      </view>
+      
+      <view class="detail-content">
+        <view class="detail-section">
+          <text class="section-title">基本信息</text>
+          <view class="detail-row">
+            <text class="detail-label">用户名：</text>
+            <text class="detail-value">{{selectedUser.username}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">手机号：</text>
+            <text class="detail-value">{{selectedUser.phone}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">邮箱：</text>
+            <text class="detail-value">{{selectedUser.email}}</text>
+          </view>
+        </view>
+        
+        <view class="detail-section">
+          <text class="section-title">账户信息</text>
+          <view class="detail-row">
+            <text class="detail-label">注册时间：</text>
+            <text class="detail-value">{{selectedUser.registerTime}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">最后登录：</text>
+            <text class="detail-value">{{selectedUser.lastLogin}}</text>
+          </view>
+        </view>
+        
+        <view class="detail-section">
+          <text class="section-title">操作</text>
+          <view class="action-buttons">
+            <button class="btn btn-danger" data-id="{{selectedUser.id}}" bindtap="deleteUser">
+              删除此用户
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,93 @@
+<!--pages/register/register.wxml-->
+<view class="container">
+  <!-- 注册表单 -->
+  <view class="card register-form">
+    <text class="form-title">快速注册</text>
+    
+    <!-- 手机号 -->
+    <view class="input-group">
+      <text class="input-label">手机号</text>
+      <input 
+        class="input" 
+        placeholder="请输入11位手机号" 
+        type="number"
+        maxlength="11"
+        value="{{phone}}" 
+        bindinput="onPhoneInput"
+      />
+    </view>
+
+    <!-- 用户名（选填） -->
+    <view class="input-group">
+      <text class="input-label">用户名</text>
+      <input 
+        class="input" 
+        placeholder="选填，不填将自动生成" 
+        value="{{username}}" 
+        bindinput="onUsernameInput"
+      />
+      <text class="input-hint">不填写将自动生成：用户{{phone ? phone.slice(-4) : 'XXXX'}}</text>
+    </view>
+
+    <!-- 密码 -->
+    <view class="input-group">
+      <text class="input-label">密码</text>
+      <view class="password-input">
+        <input 
+          class="input" 
+          placeholder="至少6位字符" 
+          password="{{!showPassword}}" 
+          value="{{password}}" 
+          bindinput="onPasswordInput"
+        />
+        <text class="toggle-password" bindtap="togglePassword">
+          {{showPassword ? '👁️' : '👁️‍🗨️'}}
+        </text>
+      </view>
+    </view>
+
+    <!-- 确认密码 -->
+    <view class="input-group">
+      <text class="input-label">确认密码</text>
+      <view class="password-input">
+        <input 
+          class="input" 
+          placeholder="请再次输入密码" 
+          password="{{!showConfirmPassword}}" 
+          value="{{confirmPassword}}" 
+          bindinput="onConfirmPasswordInput"
+        />
+        <text class="toggle-password" bindtap="toggleConfirmPassword">
+          {{showConfirmPassword ? '👁️' : '👁️‍🗨️'}}
+        </text>
+      </view>
+    </view>
+
+    <!-- 注册按钮 -->
+    <button 
+      class="btn btn-primary register-btn" 
+      bindtap="register" 
+      disabled="{{isRegistering}}"
+    >
+      {{isRegistering ? '注册中...' : '立即注册'}}
+    </button>
+
+    <!-- 登录链接 -->
+    <view class="login-link">
+      <text class="login-link-text">已有账号？</text>
+      <text class="login-link-btn" bindtap="navigateToLogin">立即登录</text>
+    </view>
+  </view>
+
+  <!-- 注册提示 -->
+  <view class="card welcome-card">
+    <text class="welcome-title">注册成为会员</text>
+    <text class="welcome-desc">
+      注册后您可以：
+      1. 发布失物招领和寻物启事
+      2. 与其他用户发送消息
+      3. 管理您的个人信息
+      4. 查看发布历史记录
+    </text>
+  </view>
+</view>

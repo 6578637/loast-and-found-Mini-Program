@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "我的物品",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f5f5f5",
+  "backgroundTextStyle": "dark",
+  "usingComponents": {}
+}

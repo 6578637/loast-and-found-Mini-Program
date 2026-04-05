@@ -1,0 +1,423 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <text class="nav-title">失物招领</text>
+    <view class="user-info" wx:if="{{userInfo}}">
+      <image src="{{localAvatar || userInfo.avatarUrl || '/images/user-avatar.jpg'}}" class="avatar"></image>
+  </view>
+  
+  <!-- 自定义底部导航栏 -->
+  <custom-tab-bar />
+</view>
+
+  <!-- 模块选择 -->
+  <view class="module-selector">
+    <view 
+      class="module-tab {{activeModule === 'lost' ? 'active' : ''}}" 
+      data-module="lost" 
+      bindtap="switchModule"
+    >
+      失物招领
+    </view>
+    <view 
+      class="module-tab {{activeModule === 'found' ? 'active' : ''}}" 
+      data-module="found" 
+      bindtap="switchModule"
+    >
+      寻物启事
+  </view>
+
+  <!-- 位置筛选地图模态框 -->
+  <view class="modal-overlay" wx:if="{{showLocationFilterMap}}" bindtap="closeLocationFilterMap">
+    <view class="modal-content location-filter-map-modal" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">选择位置</text>
+        <text class="modal-close" bindtap="closeLocationFilterMap">×</text>
+      </view>
+      
+      <view class="modal-body">
+        <!-- 地图操作按钮 -->
+        <view class="map-actions">
+          <button class="btn btn-primary" bindtap="useCurrentLocationForFilter">使用当前位置</button>
+          <button class="btn btn-secondary" bindtap="clearLocationFilterSelection" wx:if="{{selectedLocationFilter}}">清除选择</button>
+          <button class="btn btn-success" bindtap="confirmLocationFilterSelection" wx:if="{{selectedLocationFilter}}">确认选择</button>
+        </view>
+        
+        <!-- 地图容器 -->
+        <view class="map-container">
+          <map 
+            id="locationFilterMap"
+            longitude="{{locationFilterCenter.longitude}}"
+            latitude="{{locationFilterCenter.latitude}}"
+            scale="16"
+            markers="{{locationFilterMarkers}}"
+            show-location
+            bindtap="onLocationFilterMapTap"
+            style="width: 100%; height: 400rpx;"
+          ></map>
+        </view>
+        
+        <!-- 位置信息 -->
+        <view class="location-info" wx:if="{{selectedLocationFilter}}">
+          <text class="location-label">已选择位置：</text>
+          <text class="location-coord">
+            {{selectedLocationFilter.longitude.toFixed(6)}}, {{selectedLocationFilter.latitude.toFixed(6)}}
+          </text>
+        </view>
+        
+        <!-- 操作提示 -->
+        <view class="map-instructions">
+          <text class="instruction-text">点击地图选择位置，或使用当前位置</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+  <!-- 筛选区域 -->
+  <view class="filter-section-container">
+    <!-- 时间筛选 -->
+    <view class="filter-section">
+      <text class="filter-label">时间筛选：</text>
+      <picker 
+        class="date-picker" 
+        mode="date" 
+        value="{{startDate}}" 
+        start="2020-01-01" 
+        end="{{currentDate}}"
+        bindchange="onStartDateChange"
+      >
+        <view class="picker-text">{{startDate || '开始日期'}}</view>
+      </picker>
+      <text class="date-separator">至</text>
+      <picker 
+        class="date-picker" 
+        mode="date" 
+        value="{{endDate}}" 
+        start="2020-01-01" 
+        end="{{currentDate}}"
+        bindchange="onEndDateChange"
+      >
+        <view class="picker-text">{{endDate || '结束日期'}}</view>
+      </picker>
+      <button 
+        class="filter-btn" 
+        bindtap="applyTimeFilter"
+        disabled="{{!startDate && !endDate}}"
+      >
+        筛选
+      </button>
+      <button 
+        class="filter-btn reset-btn" 
+        bindtap="resetFilters"
+        wx:if="{{startDate || endDate || keyword}}"
+      >
+        重置
+      </button>
+    </view>
+    
+    <!-- 关键词筛选 -->
+    <view class="filter-section keyword-filter-section">
+      <text class="filter-label">关键词筛选：</text>
+      <input 
+        class="keyword-input" 
+        placeholder="请输入关键词（多个关键词用空格隔开）" 
+        value="{{keyword}}" 
+        bindinput="onKeywordInput"
+        confirm-type="search"
+        bindconfirm="applyKeywordFilter"
+      />
+      <button 
+        class="filter-btn keyword-filter-btn" 
+        bindtap="applyKeywordFilter"
+        disabled="{{!keyword}}"
+      >
+        搜索
+      </button>
+    </view>
+    
+    <!-- 位置筛选 -->
+    <view class="filter-section location-filter-section">
+      <text class="filter-label">位置筛选：</text>
+      <button 
+        class="filter-btn location-select-btn" 
+        bindtap="openLocationFilterMap"
+      >
+        {{selectedLocationFilter ? '位置已选择' : '选择位置'}}
+      </button>
+      <picker 
+        class="distance-picker" 
+        range="{{distanceOptions}}" 
+        value="{{distanceOptions.indexOf(locationFilterDistance)}}" 
+        bindchange="onDistanceChange"
+      >
+        <view class="picker-text">{{locationFilterDistance}}km</view>
+      </picker>
+      <button 
+        class="filter-btn location-filter-btn" 
+        bindtap="applyLocationFilter"
+        disabled="{{!selectedLocationFilter}}"
+      >
+        位置筛选
+      </button>
+      <button 
+        class="filter-btn clear-location-btn" 
+        bindtap="clearLocationFilter"
+        wx:if="{{selectedLocationFilter}}"
+      >
+        清除
+      </button>
+    </view>
+    
+    <!-- 位置筛选状态提示 -->
+    <view class="location-filter-status" wx:if="{{selectedLocationFilter}}">
+      <text class="location-filter-info">
+        已选择位置：{{selectedLocationFilter.longitude.toFixed(6)}}, {{selectedLocationFilter.latitude.toFixed(6)}}
+        距离：{{locationFilterDistance}}km
+      </text>
+    </view>
+    
+    <!-- 筛选状态提示 -->
+    <view class="filter-status" wx:if="{{isSearching || startDate || endDate || keyword || selectedLocationFilter}}">
+      <text wx:if="{{isSearching}}" class="searching-text">筛选中...</text>
+      <text wx:if="{{!isSearching && (startDate || endDate || keyword || selectedLocationFilter)}}" class="filter-info">
+        {{getFilterInfoText()}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 最新发布信息 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">最新发布</text>
+      <text class="section-more" bindtap="navigateToPublish">发布物品 ></text>
+    </view>
+
+    <!-- 失物招领列表 -->
+    <view wx:if="{{activeModule === 'lost'}}">
+      <view wx:if="{{lostItems.length > 0}}">
+        <view class="items-list">
+          <view 
+            class="card item-card {{item.isMine ? 'my-item' : ''}}" 
+            wx:for="{{lostItems}}" 
+            wx:key="id" 
+            data-id="{{item.id}}" 
+            bindtap="viewItemDetail"
+          >
+            <view class="item-header">
+              <text class="item-title">{{item.title}}</text>
+              <view class="item-header-right">
+                <text class="tag tag-info">{{item.status}}</text>
+                <text class="tag tag-mine" wx:if="{{item.isMine}}">我发布的</text>
+              </view>
+            </view>
+            <view class="item-content">
+              <image src="{{item.image}}" class="item-image" mode="aspectFill"></image>
+              <view class="item-info">
+                <text class="item-category">分类：{{item.category}}</text>
+                <text class="item-location">地点：{{item.location}}</text>
+                <text class="item-time">时间：{{item.time}}</text>
+                <text class="item-desc">{{item.description}}</text>
+              </view>
+            </view>
+            <view class="item-actions" wx:if="{{item.isMine || isAdmin}}">
+              <button class="btn btn-danger btn-small" data-id="{{item.id}}" catchtap="deleteItem">删除</button>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="empty-state">
+        <text class="empty-icon">📭</text>
+        <text class="empty-text">暂无失物信息</text>
+      </view>
+    </view>
+
+    <!-- 寻物启事列表 -->
+    <view wx:if="{{activeModule === 'found'}}">
+      <view wx:if="{{foundItems.length > 0}}">
+        <view class="items-list">
+          <view 
+            class="card item-card {{item.isMine ? 'my-item' : ''}}" 
+            wx:for="{{foundItems}}" 
+            wx:key="id" 
+            data-id="{{item.id}}" 
+            bindtap="viewItemDetail"
+          >
+            <view class="item-header">
+              <text class="item-title">{{item.title}}</text>
+              <view class="item-header-right">
+                <text class="tag tag-warning">{{item.status}}</text>
+                <text class="tag tag-mine" wx:if="{{item.isMine}}">我发布的</text>
+              </view>
+            </view>
+            <view class="item-content">
+              <image src="{{item.image}}" class="item-image" mode="aspectFill"></image>
+              <view class="item-info">
+                <text class="item-category">分类：{{item.category}}</text>
+                <text class="item-location">地点：{{item.location}}</text>
+                <text class="item-time">时间：{{item.time}}</text>
+                <text class="item-desc">{{item.description}}</text>
+              </view>
+            </view>
+            <view class="item-actions" wx:if="{{item.isMine || isAdmin}}">
+              <button class="btn btn-danger btn-small" data-id="{{item.id}}" catchtap="deleteItem">删除</button>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="empty-state">
+        <text class="empty-icon">🔍</text>
+        <text class="empty-text">暂无寻物信息</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快速操作 -->
+  <view class="quick-actions">
+    <view class="card">
+      <text class="title">快速操作</text>
+      <view class="action-buttons">
+        <button class="btn btn-primary" bindtap="navigateToPublish">发布物品</button>
+        <button class="btn btn-secondary" bindtap="viewAllItems">查看全部</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 物品详情模态框 -->
+  <view class="modal-overlay" wx:if="{{showItemDetail}}" bindtap="closeItemDetail">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">物品详情</text>
+        <text class="modal-close" bindtap="closeItemDetail">×</text>
+      </view>
+      
+      <view class="modal-body">
+        <view wx:if="{{selectedItem}}">
+          <!-- 物品图片 - 多图显示 -->
+          <view class="image-gallery" wx:if="{{itemImages.length > 0}}">
+            <swiper class="image-swiper" indicator-dots="{{itemImages.length > 1}}" autoplay="{{itemImages.length > 1}}" interval="3000" duration="500">
+              <block wx:for="{{itemImages}}" wx:key="*this">
+                <swiper-item>
+                  <image src="{{item}}" class="detail-image" mode="aspectFill" data-index="{{index}}" bindtap="previewImage"></image>
+                </swiper-item>
+              </block>
+            </swiper>
+            <view class="image-counter" wx:if="{{itemImages.length > 1}}">
+              <text class="counter-text">1/{{itemImages.length}}</text>
+            </view>
+          </view>
+          <view wx:else>
+            <!-- 如果没有图片，显示默认图片 -->
+            <image src="{{selectedItem.image}}" class="detail-image" mode="aspectFill"></image>
+          </view>
+          
+          <!-- 物品基本信息 -->
+          <view class="detail-section">
+            <text class="detail-title">{{selectedItem.title}}</text>
+            <view class="detail-tags">
+              <text class="tag {{selectedItem.status === '待处理' ? 'tag-warning' : 'tag-success'}}">
+                {{selectedItem.status}}
+              </text>
+              <text class="tag tag-info">{{selectedItem.category}}</text>
+            </view>
+          </view>
+          
+          <!-- 物品详细信息 -->
+          <view class="detail-info">
+            <view class="info-item">
+              <text class="info-label">发布者：</text>
+              <text class="info-value">{{selectedItem.publisher}}</text>
+            </view>
+            <view class="info-item">
+              <text class="info-label">地点：</text>
+              <text class="info-value">{{selectedItem.location}}</text>
+            </view>
+            <view class="info-item">
+              <text class="info-label">时间：</text>
+              <text class="info-value">{{selectedItem.time}}</text>
+            </view>
+            <view class="info-item">
+              <text class="info-label">描述：</text>
+              <text class="info-value">{{selectedItem.description}}</text>
+            </view>
+          </view>
+          
+          <!-- 位置地图区域 -->
+          <view class="map-section">
+            <view class="section-header">
+              <text class="section-title">物品位置</text>
+              <button 
+                class="map-toggle-btn" 
+                bindtap="toggleMap"
+                disabled="{{!hasLocation}}"
+              >
+                {{showMap ? '收起地图' : '查看地图'}}
+              </button>
+            </view>
+            
+            <!-- 位置加载状态 -->
+            <view class="location-loading" wx:if="{{isGettingLocation}}">
+              <text class="loading-text">⏳ 正在获取位置信息...</text>
+            </view>
+            
+            <!-- 无位置信息提示 -->
+            <view class="no-location-info" wx:if="{{!isGettingLocation && !hasLocation}}">
+              <text class="no-location-text">该物品没有位置坐标信息</text>
+            </view>
+            
+            <!-- 位置信息显示 -->
+            <view class="location-info" wx:if="{{hasLocation && !showMap}}">
+              <text class="location-label">坐标：</text>
+              <text class="location-coord">
+                {{mapCenter.longitude.toFixed(6)}}, {{mapCenter.latitude.toFixed(6)}}
+              </text>
+            </view>
+            
+            <!-- 地图窗口 -->
+            <view class="map-container" wx:if="{{showMap && hasLocation}}">
+              <view class="map-wrapper">
+                <!-- 地图容器 -->
+                <map 
+                  id="itemLocationMap"
+                  longitude="{{mapCenter.longitude}}"
+                  latitude="{{mapCenter.latitude}}"
+                  scale="16"
+                  markers="{{markers}}"
+                  show-location
+                  style="width: 100%; height: 250px;"
+                ></map>
+              </view>
+              <view class="map-info">
+                <text class="map-info-text">物品位置：</text>
+                <text class="map-info-coord">
+                  经度 {{mapCenter.longitude.toFixed(6)}}, 纬度 {{mapCenter.latitude.toFixed(6)}}
+                </text>
+              </view>
+            </view>
+          </view>
+
+          <!-- 联系发布者区域 -->
+          <view class="contact-section">
+            <text class="section-title">联系发布者</text>
+            <textarea 
+              class="message-input" 
+              placeholder="请输入您要发送给发布者的消息..." 
+              value="{{messageContent}}" 
+              bindinput="onMessageInput"
+              maxlength="500"
+            />
+            <text class="message-counter">{{messageContent.length}}/500</text>
+            <button 
+              class="btn btn-primary send-btn" 
+              bindtap="sendMessageToPublisher" 
+              disabled="{{messageContent.length === 0 || sendingMessage}}"
+            >
+              {{sendingMessage ? '发送中...' : '发送消息'}}
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

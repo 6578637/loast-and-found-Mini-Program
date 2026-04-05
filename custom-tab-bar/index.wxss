@@ -1,0 +1,45 @@
+/* custom-tab-bar/index.wxss */
+.custom-tab-bar {
+  display: flex;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100rpx;
+  background-color: #ffffff;
+  border-top: 1rpx solid #e0e0e0;
+  z-index: 999;
+}
+
+.tab-bar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  transition: all 0.3s;
+}
+
+.tab-bar-text {
+  font-size: 32rpx; /* 增大字体大小 */
+  font-weight: bold;
+  color: #999999;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.tab-bar-item.active .tab-bar-text {
+  color: #4a90e2;
+  transform: scale(1.05);
+}
+
+/* 添加点击效果 */
+.tab-bar-item:active {
+  opacity: 0.7;
+}
+
+/* 确保页面内容不被tabBar遮挡 */
+page {
+  padding-bottom: 100rpx;
+}

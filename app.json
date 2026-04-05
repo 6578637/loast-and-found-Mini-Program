@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/publish/publish",
+    "pages/message/message",
+    "pages/profile/profile",
+    "pages/login/login",
+    "pages/register/register",
+    "pages/admin/category/category",
+    "pages/admin/item/item",
+    "pages/admin/user/user",
+    "pages/webview/webview",
+    "pages/profile/settings/settings",
+    "pages/profile/info/info",
+    "pages/profile/myitems/myitems"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4a90e2",
+    "navigationBarTitleText": "失物招领",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999999",
+    "selectedColor": "#4a90e2",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "🏠首页"
+      },
+      {
+        "pagePath": "pages/publish/publish",
+        "text": "✏️发布"
+      },
+      {
+        "pagePath": "pages/message/message",
+        "text": "💭消息"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "👤我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于定位物品丢失/找到的位置"
+    }
+  }
+}
